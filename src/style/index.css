@@ -30,14 +30,11 @@ main {
   background-color: #000;
 }
 
-/* contenedor principal */
 .container_p { width: min(1100px, 92%); margin: 0 auto; }
 
-/* ritmo vertical */
 section { padding: 48px 0; border-top: 1px solid rgba(255,255,255,.08); }
 section:first-of-type { border-top: 0; padding-top: 64px; }
 
-/* títulos de sección */
 .section-title {
   font-size: clamp(22px, 2.6vw, 28px);
   line-height: 1.2;
