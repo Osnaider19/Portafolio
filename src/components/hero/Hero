@@ -1,0 +1,26 @@
+---
+const {
+  eyebrow = "Disponible para colaborar",
+  title = "Aarón Ferrer — Desarrollador Full-Stack Jr",
+  tagline = "Construyo aplicaciones web rápidas y escalables con React y Node. Me enfoco en backend robusto, DX y visualización de datos.",
+  ctaProjectsHref = "#proyectos",
+  ctaContactHref = "https://wa.me/XXXXXXXXX",
+} = Astro.props;
+---
+
+<section id="hero" class="container">
+  <header class="hero__content">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="hero__tagline">{tagline}</p>
+
+    <div class="hero__ctas">
+      <a class="btn btn--primary" href={ctaProjectsHref} aria-label="Ver proyectos destacados">Ver proyectos</a>
+      <a class="btn btn--ghost" href={ctaContactHref} target="_blank" rel="noopener">Contactar</a>
+    </div>
+
+    <ul class="hero__highlights" aria-label="Tecnologías base">
+      <li>React</li><li>Next.js</li><li>Node.js</li><li>TypeScript</li><li>PostgreSQL</li>
+    </ul>
+  </header>
+</section>
