@@ -11,26 +11,43 @@ import Footer from "../components/footer/Footer.astro";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- ✨ SEO: usa una descripción breve (<=160 caracteres) -->
+    <title>Portafolio de Aarón Ferrer — Full-Stack Jr (React/Node)</title>
     <meta
       name="description"
-      content="¡Hola! 👋🏼 Soy Aarón Ferrer, un profesional con sólida experiencia en desarrollo Full Stack, especializado en tecnologías como JavaScript (ES6+), React, Node.js, MongoDB y Express. Complemento este enfoque con una fuerte orientación backend y visualización de datos a través de Python, Django, Spark, Pandas y Oracle.
-      Cuento con más de tres años de experiencia liderando equipos multidisciplinares en el rol de Product Owner/Digital Product Manager, impulsando soluciones digitales bajo marcos ágiles como Scrum y Kanban. He gestionado el ciclo completo de vida del producto, desde la conceptualización hasta la entrega, priorizando siempre la experiencia del usuario y la escalabilidad técnica.
-      Mi formación en Recursos Humanos fortalece mis capacidades de liderazgo, gestión del talento y dinámica de equipos, permitiéndome actuar como puente efectivo entre los equipos técnicos y de negocio. Comprometido con la entrega de soluciones tecnológicas intuitivas, sostenibles y de alto impacto.
-      ¡Escríbeme y hablamos! 👋🏼"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://AaronFerrer-VLC.github.io" />
-    <meta property="og:site_name" content="Aarón Ferrer" />
-    <meta property="og:title" content="Aaron Ferrer Portafolio" />
-    <meta
-      property="og:image"
-      content="https://AaronFerrer-VLC.github.io/img/preview-page.webp"
+      content="Desarrollador Full-Stack Jr (React, Node). Construyo apps web rápidas y escalables con foco en backend, datos y DX. Disponible para colaborar."
     />
 
+    <!-- ✨ Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Aarón Ferrer" />
+    <meta property="og:title" content="Aarón Ferrer — Portafolio" />
+    <meta
+      property="og:description"
+      content="Full-Stack Jr (React, Node). Apps web rápidas y escalables; foco en backend, datos y DX."
+    />
+    <meta property="og:url" content="https://aaronferrer-vlc.github.io/" />
+    <meta
+      property="og:image"
+      content="https://aaronferrer-vlc.github.io/img/preview-page.webp"
+    />
+    <meta property="og:image:alt" content="Portafolio de Aarón Ferrer — Full-Stack Jr" />
+
+    <!-- ✨ Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- ✨ Canonical + color del navegador -->
+    <link rel="canonical" href="https://aaronferrer-vlc.github.io/" />
+    <meta name="theme-color" content="#0b0b0f" />
+
+    <!-- ⚙️ Font Awesome (no bloqueante) -->
     <script
       src="https://kit.fontawesome.com/2898a0ac51.js"
-      crossorigin="anonymous"></script>
-    <title>Portafolio | Aarón Ferrer</title>
+      crossorigin="anonymous"
+      defer
+    ></script>
   </head>
   <body>
     <Header />
@@ -38,3 +55,4 @@ import Footer from "../components/footer/Footer.astro";
     <Footer />
   </body>
 </html>
+
