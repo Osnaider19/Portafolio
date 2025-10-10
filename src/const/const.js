@@ -1,4 +1,3 @@
-// ======== Estudios ========
 export const studies = [
   {
     title: "Desarrollo Web y Programación",
@@ -22,7 +21,6 @@ export const studies = [
   },
 ];
 
-// ======== Iconos ========
 export const IconKeys = {
   html: "html",
   css: "css",
@@ -48,10 +46,9 @@ export const IconKeys = {
   notion: "notion",
   trello: "trello",
   netlify: "netlify",
-  markdown: "markdown",
+  markdown: "markdown"
 };
 
-// ======== Skills (normalizados y ordenados) ========
 export const skills = [
   { title: "HTML", icon: IconKeys.html },
   { title: "CSS", icon: IconKeys.css },
@@ -79,18 +76,12 @@ export const skills = [
   { title: "Markdown", icon: IconKeys.markdown },
 ];
 
-// ======== Proyectos (rutas absolutas + alt + repo opcional) ========
-// Nota: coloca las imágenes en /public/img/... y referencia con "/img/archivo.webp"
 export const projects = [
   {
-    img: "/img/pickup.webp",
-    imgAlt: "Captura de PickUp: feed de críticas de cine",
+    img: "/img/PickUp.png",
     title: "PickUp",
     link: "https://lareview2.netlify.app/",
-    // repo es opcional; si lo usas, muestra un botón "Código"
-    repo: "https://github.com/TU_REPO_PICKUP",
-    description:
-      "Aplicación para compartir y descubrir críticas de cine, con perfiles, feed y comunidades.",
+    description: "Aplicación para compartir y descubrir críticas de cine, con perfiles, feed y comunidades. Autenticación y datos con MongoDB.",
     technologies: [
       { icon: IconKeys.html },
       { icon: IconKeys.css },
@@ -98,17 +89,14 @@ export const projects = [
       { icon: IconKeys.mongodb },
       { icon: IconKeys.express },
       { icon: IconKeys.react },
-      { icon: IconKeys.nodejs },
+      { icon: IconKeys.nodejs }
     ],
   },
   {
-    img: "/img/lapremiere.webp",
-    imgAlt: "Captura de LaPremiere: cines, cartelera y reseñas",
+    img: "/img/LaPremier.png",
     title: "LaPremiere",
     link: "https://lapremiere.netlify.app/",
-    repo: "https://github.com/TU_REPO_LAPREMIERE",
-    description:
-      "Consulta cines y estrenos, explora cartelera y comparte reseñas. Autenticación y gestión de datos en tiempo real.",
+    description: "Cines y cartelera: descubre estrenos y comparte reseñas. Autenticación de usuarios y gestión de datos con MongoDB.",
     technologies: [
       { icon: IconKeys.html },
       { icon: IconKeys.css },
@@ -116,17 +104,14 @@ export const projects = [
       { icon: IconKeys.mongodb },
       { icon: IconKeys.express },
       { icon: IconKeys.react },
-      { icon: IconKeys.nodejs },
+      { icon: IconKeys.nodejs }
     ],
   },
   {
-    img: "/img/solentine.webp",
-    imgAlt: "Captura de Solentine: panel de control y tareas",
+    img: "/img/Solentine.png",
     title: "Solentine — Control de datos",
     link: "https://solentine.netlify.app/",
-    repo: "https://github.com/TU_REPO_SOLENTINE",
-    description:
-      "Administrador de tareas y panel de control con autenticación y almacenamiento de datos.",
+    description: "Administrador de tareas con autenticación y panel de control. Datos gestionados en MongoDB.",
     technologies: [
       { icon: IconKeys.html },
       { icon: IconKeys.css },
@@ -134,17 +119,14 @@ export const projects = [
       { icon: IconKeys.mongodb },
       { icon: IconKeys.express },
       { icon: IconKeys.react },
-      { icon: IconKeys.nodejs },
+      { icon: IconKeys.nodejs }
     ],
   },
   {
-    img: "/img/deborah.webp",
-    imgAlt: "Captura del portfolio de Deborah Martín Redondo",
+    img: "/img/Deborah.png",
     title: "Deborah — Portfolio",
     link: "https://deborah-martin-redondo.netlify.app/",
-    repo: "https://github.com/TU_REPO_DEBORAH",
-    description:
-      "Página personal para posicionamiento profesional, con contenido editable y despliegue en Netlify.",
+    description: "Página personal con despliegue en Netlify y contenido editable.",
     technologies: [
       { icon: IconKeys.html },
       { icon: IconKeys.css },
@@ -152,66 +134,42 @@ export const projects = [
       { icon: IconKeys.github },
       { icon: IconKeys.astro },
       { icon: IconKeys.netlify },
-      { icon: IconKeys.markdown },
+      { icon: IconKeys.markdown }
     ],
   },
 ];
 
-// ======== Certificados (título arreglado CSPO®) ========
 export const certificates = [
   {
-    logo:
-      "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
     title: "PHP avanzado",
     issuer: "LinkedIn",
     date: "feb. 2025",
     skills: ["PHP"],
-    credential:
-      "https://www.linkedin.com/learning/certificates/d615d458e27a61598bd4ae0f045bcba0b6aa0825bf78e34aeeb95fcbdd7d6ffb",
+    credential: "https://www.linkedin.com/learning/certificates/d615d458e27a61598bd4ae0f045bcba0b6aa0825bf78e34aeeb95fcbdd7d6ffb"
   },
   {
-    logo:
-      "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
     title: "PHP esencial",
     issuer: "LinkedIn",
     date: "feb. 2025",
     skills: ["PHP"],
-    credential:
-      "https://www.linkedin.com/learning/certificates/45cd59aa99d08ff173a9add9f50824922ff645aa3af89448c655997c68260ad6",
+    credential: "https://www.linkedin.com/learning/certificates/45cd59aa99d08ff173a9add9f50824922ff645aa3af89448c655997c68260ad6"
   },
   {
-    logo:
-      "https://res.cloudinary.com/de0ld2xax/image/upload/v1739124084/descarga_oux27a.png",
+    logo: "https://res.cloudinary.com/de0ld2xax/image/upload/v1739124084/descarga_oux27a.png",
     title: "MAD WD FT 2024-10-14 ES (Web Development Bootcamp)",
     issuer: "Ironhack",
     date: "dic. 2024",
-    skills: [
-      "CSS",
-      "Node.js",
-      "JavaScript",
-      "Trabajo en equipo",
-      "HTML5",
-      "Express.js",
-      "React.js",
-    ],
-    credential:
-      "https://drive.google.com/file/d/1Sd3I3Uo1v8QvWNShVIQjdogwiqjAILXI/view",
+    skills: ["CSS","Node.js","JavaScript","Trabajo en equipo","HTML5","Express.js","React.js"],
+    credential: "https://drive.google.com/file/d/1Sd3I3Uo1v8QvWNShVIQjdogwiqjAILXI/view"
   },
   {
     logo: "https://agilar.com/images/logos/agilar-color.svg",
     title: "Certified Scrum Product Owner® (CSPO®)",
     issuer: "Agilar Spain",
     date: "jun. 2021",
-    skills: [
-      "Metodologías Agile y Waterfall",
-      "Roadmap",
-      "Product Owner",
-      "Descubrimiento de producto",
-      "Scrum",
-      "Desarrollo de software",
-    ],
-    credential:
-      "https://drive.google.com/file/d/1I5_WT9vUVTgRh-WupCQO16FmeSY0oRb9/view",
-  },
+    skills: ["Metodologías Agile y Waterfall","Roadmap","Product Owner","Descubrimiento de producto","Scrum","Desarrollo de software"],
+    credential: "https://drive.google.com/file/d/1I5_WT9vUVTgRh-WupCQO16FmeSY0oRb9/view"
+  }
 ];
-
