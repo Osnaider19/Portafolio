@@ -6,12 +6,37 @@ import Skills from "./skills/Skills.astro";
 import Home from "./home/Home.astro";
 ---
 
-<main>
+<main id="main-content">
   <div class="container_p">
-    <Home />
-    <Projects />
-    <Skills />
-    <Studies />
-    <Certificate />
+    {/* Héroe / portada: aquí va tu único <h1> */}
+    <section id="inicio" aria-labelledby="home-title">
+      <Home />
+    </section>
+
+    {/* Proyectos */}
+    <section id="proyectos" aria-labelledby="proyectos-title">
+      {/* Si <Projects /> ya pinta su propio <h2>, elimina el <h2> de aquí */}
+      <h2 id="proyectos-title" class="section-title">Proyectos destacados</h2>
+      <Projects />
+    </section>
+
+    {/* Habilidades */}
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="section-title">Habilidades</h2>
+      <Skills />
+    </section>
+
+    {/* Estudios / formación */}
+    <section id="estudios" aria-labelledby="estudios-title">
+      <h2 id="estudios-title" class="section-title">Formación</h2>
+      <Studies />
+    </section>
+
+    {/* Certificados */}
+    <section id="certificados" aria-labelledby="certificados-title">
+      <h2 id="certificados-title" class="section-title">Certificados</h2>
+      <Certificate />
+    </section>
   </div>
 </main>
+
