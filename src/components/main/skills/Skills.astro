@@ -116,4 +116,51 @@ import { getIconComponent } from "../../../icons/IconAll.astro";
       grid-template-columns: repeat(8, 1fr);
     }
   }
+  .li-skills {
+  position: relative;
+  z-index: 1;
+}
+
+.li-skills {
+  position: relative;
+  z-index: 0;
+}
+
+.li-skills::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.4) 0%,
+    transparent 70%
+  );
+  z-index: -1;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.li-skills:hover::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.li-skills svg {
+  width: 60px;
+  height: 60px;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+  position: relative;
+  z-index: 1;
+}
+
+.li-skills:hover svg {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+  transform: scale(1.1);
+}
 </style>
