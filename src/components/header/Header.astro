@@ -1,30 +1,48 @@
+---
+import { getLangFromUrl, useTranslations, getLocalizedPath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const prefix = (path) => (lang === "es" ? `/es${path}` : path);
+const homeHref = lang === "es" ? "/es" : "/";
+const projectsHref = lang === "es" ? "/es/projects" : "/projects";
+const servicesHref = lang === "es" ? "/es/services" : "/services";
+const otherLang = lang === "es" ? "en" : "es";
+const switchHref = getLocalizedPath(Astro.url.pathname, otherLang);
+const switchLabel = otherLang === "es" ? "ES" : "EN";
+---
+
 <header class="header">
-  <h1 id="inicio">Portafolio</h1>
+  <h1 id="top">{t("site.brand")}</h1>
+
   <nav class="nav">
     <ul class="ul-nav">
-      <a href="#inicio">
-        <li class="li-nav">Inicio</li>
+      <a href={homeHref} class="nav-home">
+        <li class="li-nav">{t("nav.home")}</li>
       </a>
 
-      <a href="#proyectos">
-        <li class="li-nav">Proyectos</li>
+      <a href={projectsHref}>
+        <li class="li-nav">{t("nav.projects")}</li>
       </a>
 
-      <a href="#skills">
-        <li class="li-nav">Habilidades</li>
-      </a>
-      <a href="#estudios">
-        <li class="li-nav">Estudios</li>
-      </a>
-      <a href="#sobremi">
-        <li class="li-nav">Sobre mi</li>
+      <a href={servicesHref}>
+        <li class="li-nav li-services">{t("nav.services")}</li>
       </a>
 
-      <a href="#contacto">
-        <li class="li-nav">Contacto</li>
+      <a class="nav-link" data-home="#about" data-project={prefix("/#about")} href="#about">
+        <li class="li-nav">{t("nav.about")}</li>
+      </a>
+
+      <a class="nav-link" data-home="#contact" data-project={prefix("/#contact")} href="#contact">
+        <li class="li-nav">{t("nav.contact")}</li>
+      </a>
+
+      <a href={switchHref} class="lang-switch" aria-label="Switch language">
+        <li class="li-nav li-lang">{switchLabel}</li>
       </a>
     </ul>
   </nav>
+
   <div class="container-bnt-menu">
     <div class="btn-menu">
       <span class="linea-menu" id="linea1"></span>
@@ -42,20 +60,33 @@
     const $linea1 = document.querySelector("#linea1");
     const $linea2 = document.querySelector("#linea2");
     const $linea3 = document.querySelector("#linea3");
-    $btnmenu.addEventListener("click", () => {
+
+    const toggleMenu = () => {
       $linea1.classList.toggle("activelinea1__bars-menu");
       $linea2.classList.toggle("activelinea2__bars-menu");
       $linea3.classList.toggle("activelinea3__bars-menu");
       $menu.classList.toggle("menu-activado");
       $menuDrop.classList.toggle("activa-menu-drop");
+    };
+
+    $btnmenu.addEventListener("click", toggleMenu);
+    $menuDrop.addEventListener("click", toggleMenu);
+
+    const path = window.location.pathname;
+    const isProjectPage = path.includes("/project");
+
+    document.querySelectorAll(".nav-link").forEach((a) => {
+      const homeHref = a.getAttribute("data-home");
+      const projectHref = a.getAttribute("data-project");
+      a.setAttribute("href", isProjectPage ? projectHref : homeHref);
     });
 
-    $menuDrop.addEventListener("click", () => {
-      $linea1.classList.toggle("activelinea1__bars-menu");
-      $linea2.classList.toggle("activelinea2__bars-menu");
-      $linea3.classList.toggle("activelinea3__bars-menu");
-      $menu.classList.toggle("menu-activado");
-      $menuDrop.classList.toggle("activa-menu-drop");
+    document.querySelectorAll(".ul-nav a").forEach((a) => {
+      a.addEventListener("click", () => {
+        if (window.innerWidth <= 720 && $menu.classList.contains("menu-activado")) {
+          toggleMenu();
+        }
+      });
     });
   </script>
 </header>
@@ -74,161 +105,59 @@
     max-width: 1355px;
     margin: 0 auto;
   }
-  .header h1 {
-    display: inline-block;
-    position: relative;
-    z-index: 20;
-  }
-  .nav {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #f6f6f9;
-  }
-  .ul-nav {
-    position: relative;
-    display: flex;
-  }
-
-  .ul-nav a {
-    text-decoration: none;
-    color: #f6f6f9;
-  }
+  .header h1 { display: inline-block; position: relative; z-index: 20; }
+  .nav { position: relative; display: flex; justify-content: space-between; align-items: center; color: #f6f6f9; }
+  .ul-nav { position: relative; display: flex; }
+  .ul-nav a { text-decoration: none; color: #f6f6f9; }
   .li-nav {
-    position: relative;
-    list-style: none;
-    color: #f6f6f9;
-    transition: 0.3s;
-    margin: 0 10px;
-    padding: 4px 2px;
-    text-align: center;
+    position: relative; list-style: none; color: #f6f6f9;
+    transition: 0.3s; margin: 0 10px; padding: 4px 2px; text-align: center;
   }
   .li-nav::before {
-    content: "";
-    position: absolute;
-    height: 2px;
-    width: 0%;
-    background-color: #01be96;
-    bottom: -3px;
+    content: ""; position: absolute; height: 2px; width: 0%;
+    background-color: #01be96; bottom: -3px;
   }
-  .li-nav:hover::before {
-    width: 100%;
-    transition: 0.4s;
+  .li-nav:hover::before { width: 100%; transition: 0.4s; }
+  .li-nav:hover { color: #01be96; }
+  .li-services {
+    color: #01be96; font-weight: 700;
   }
-  .li-nav:hover {
-    color: #01be96;
+  .li-lang {
+    border: 1px solid rgba(1,190,150,0.5); border-radius: 999px;
+    padding: 3px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
   }
-
-  .container-bnt-menu {
-    display: none;
-  }
-
-  .menu-drop {
-    display: none;
-  }
-  /* resposive */
+  .li-lang::before { display: none; }
+  .container-bnt-menu { display: none; }
+  .menu-drop { display: none; }
 
   @media (max-width: 720px) {
-    .menu-drop {
-      display: block;
-    }
-    .container-bnt-menu {
-      display: block;
-    }
-    .header {
-      position: fixed;
-      display: flex;
-
-      justify-items: center;
-      justify-content: space-between;
-      top: 0;
-      left: 0;
-      z-index: 100;
-      /* background: rgba(255,255,255,0.1);
-        -webkit-backdrop-filter: blur(3px);
-        backdrop-filter: blur(3px); */
-    }
-    h1 {
-      display: inline-block;
-    }
-    .container-bnt-menu {
-      position: relative;
-      padding: 0px 20px;
-      z-index: 9999;
-    }
+    .menu-drop { display: block; }
+    .container-bnt-menu { display: block; }
+    .header { position: fixed; display: flex; justify-items: center; justify-content: space-between; top: 0; left: 0; z-index: 100; }
+    h1 { display: inline-block; }
+    .container-bnt-menu { position: relative; padding: 0px 20px; z-index: 9999; }
     .linea-menu {
-      display: block;
-      position: relative;
-      height: 2px;
-      width: 40px;
-      background-color: #f6f6f9;
-      top: -5px;
-      margin-top: 10px;
-      cursor: pointer;
-      transform-origin: 0px 100%;
-      transition: all 0.4s;
+      display: block; position: relative; height: 2px; width: 40px;
+      background-color: #f6f6f9; top: -5px; margin-top: 10px; cursor: pointer;
+      transform-origin: 0px 100%; transition: all 0.4s;
     }
-    .activelinea1__bars-menu {
-      transform: rotate(40deg) translate(-2px, 1px);
-    }
-    .activelinea2__bars-menu {
-      opacity: 0;
-      margin-left: -30px;
-    }
-    .activelinea3__bars-menu {
-      transform: rotate(-40deg) translate(-2px, 1px);
-    }
+    .activelinea1__bars-menu { transform: rotate(40deg) translate(-2px, 1px); }
+    .activelinea2__bars-menu { opacity: 0; margin-left: -30px; }
+    .activelinea3__bars-menu { transform: rotate(-40deg) translate(-2px, 1px); }
     .nav {
-      position: fixed;
-      flex-direction: column;
-      background: #111111;
-      width: auto;
-      height: 100vh;
-      right: -300px;
-      top: 80px;
-      transition: right 0.4s ease-in-out;
-      z-index: 100;
+      position: fixed; flex-direction: column; background: #111111;
+      width: auto; height: 100vh; right: -300px; top: 80px;
+      transition: right 0.4s ease-in-out; z-index: 100;
     }
-
-    .li-nav {
-      padding: 30px 80px;
-      text-align: center;
-      width: 100%;
-      margin: 0;
-      
-    }
-    .li-nav:hover {
-      background-color: #01be96;
-      color : #000
-    }
-    .li-nav:hover::before {
-      content: "";
-      width: 0;
-      height: 0;
-    }
-
-    .menu-activado {
-      right: 0px;
-      transition: right 0.4s ease-in-out;
-    }
+    .li-nav { padding: 30px 80px; text-align: center; width: 100%; margin: 0; }
+    .li-nav:hover { background-color: #01be96; color: #000; }
+    .li-nav:hover::before { content: ""; width: 0; height: 0; }
+    .menu-activado { right: 0px; transition: right 0.4s ease-in-out; }
     .menu-drop {
-      top: 0;
-      left: 0;
-      position: fixed;
-      height: 100vh;
-      width: 100%;
-      background-color: rgba(0, 0, 0, 0.5);
-      z-index: 20;
-      display: none;
+      top: 0; left: 0; position: fixed; height: 100vh; width: 100%;
+      background-color: rgba(0,0,0,0.5); z-index: 20; display: none;
     }
-    .activa-menu-drop {
-      display: block;
-      transition: 0.5s display;
-    }
-    .ul-nav {
-      flex-direction: column;
-      width: 100%;
-    }
+    .activa-menu-drop { display: block; transition: 0.5s display; }
+    .ul-nav { flex-direction: column; width: 100%; }
   }
 </style>
