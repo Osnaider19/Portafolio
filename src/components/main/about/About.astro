@@ -34,6 +34,25 @@
   src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"
 ></script>
 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    ScrollReveal().reveal(".container-text-about", {
+      duration: 1000,
+      origin: "left",
+      distance: "20px",
+      easing: "ease-in-out",
+      reset: false,
+    });
+    ScrollReveal().reveal(".container-svg", {
+      duration: 1000,
+      origin: "right",
+      distance: "20px",
+      easing: "ease-in-out",
+      reset: false,
+    });
+  });
+</script>
+
 <style>
   .linear-grandient-1 {
     position: absolute;

@@ -103,6 +103,18 @@ import photoperfil from "../../../../public/img/photo-perfil.webp";
   }
 </script>
 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+        ScrollReveal().reveal(".p-presentation", {
+          duration: 1000,
+          origin: "left",
+          distance: "20px",
+          easing: "ease-in-out",
+          reset: false,
+        });
+      });
+</script>
+
 <style>
   .content-presentation {
     position: relative;
@@ -310,6 +322,7 @@ import photoperfil from "../../../../public/img/photo-perfil.webp";
     backdrop-filter: blur(2px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     /* border-radius: 64% 36% 29% 71% / 59% 79% 21% 41%; */
+    transition: all 0.5s;
   }
 
   .photo-perfil img {
@@ -320,7 +333,21 @@ import photoperfil from "../../../../public/img/photo-perfil.webp";
     width: 100%;
     filter: drop-shadow(-10px -5px 10px #000) contrast(110%);
     transition: 0.3s;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+    filter: contrast(110%) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+    transition: transform 0.5s ease;
   }
+
+  .photo-perfil:hover img {
+  transform: scale(1.05);
+}
+
+.photo-perfil:hover {
+  box-shadow: 
+  0px 0px 5px #00ffb0,
+  0px 0px 30px #01be96,
+  0px 0px 90px #01be96;
+}
 
    {
     /* responsive*/
